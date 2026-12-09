@@ -91,6 +91,7 @@ func request(client, path, method, payload) {
     options := {"method":method,"timeout":timeout,"redirects":"none","max_response_bytes":8388608,"_headers":headers}
     if type(payload) == "dict" { options["_body"] := to_json(payload) }
     result := transport(base+path,options)
+    if type(result) != "result" { return Err("Mistral transport must return a Result.") }
     match result {
         case Err(error): { return Err(redact(to_string(error),key)) }
         case Ok(response): {
@@ -107,7 +108,6 @@ func request(client, path, method, payload) {
             }
             return Ok(safe_response)
         }
-        case other: { return Err("Mistral transport must return a Result.") }
     }
 }
 

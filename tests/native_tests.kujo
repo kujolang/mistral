@@ -76,3 +76,12 @@ test "SSE framing handles fallback, split line breaks and complete messages" {
     assert_false(parse_stream([73],"")["ok"])
     assert_false(parse_stream(["data: [DONE]\n\ndata: {}\n\n"],"")["ok"])
 }
+
+test "malformed native transport reply returns a structured failure" {
+    client := create_client({"api_key":"fixture-key","transport":func(url,options) {
+        return {"_status":200,"_body":"{}"}
+    }})
+    result := client_chat(client,{})
+    assert_false(result["ok"])
+    assert_equal(result["message"],"Mistral transport must return a Result.")
+}
