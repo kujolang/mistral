@@ -85,3 +85,13 @@ test "malformed native transport reply returns a structured failure" {
     assert_false(result["ok"])
     assert_equal(result["message"],"Mistral transport must return a Result.")
 }
+
+test "native JSON redaction preserves unquoted literals" {
+    client := create_client({"api_key":"true","transport":func(url,options) {
+        return Ok({"_status":200,"_body":"{\"ready\":true}"})
+    }})
+    reply := client_chat(client,{})
+    assert_true(reply["ok"])
+    assert_true(reply["data"]["ready"])
+    assert_equal(parse_json(reply["response"]["_body"]),reply["data"])
+}
