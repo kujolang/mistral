@@ -1,6 +1,6 @@
 # Kujo Mistral Provider
 
-[![Version](https://img.shields.io/badge/version-0.1.1-black)](https://github.com/kujolang/mistral/releases/tag/v0.1.1)
+[![Version](https://img.shields.io/badge/version-0.2.0-black)](https://github.com/kujolang/mistral/releases/tag/v0.2.0)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 
@@ -8,11 +8,13 @@ Mistral chat, embeddings, and provider-native AI services for Kujo.
 
 ## Install
 
-The current source requires Kujo 1.6.0 or later. Kennel resolves the AI SDK revision pinned in the package manifest. The commands below install the published v0.1.1 release.
+Verified offline with Kujo 1.11.0 and Kennel 1.2.1. The package pins AI SDK commit f3126dded28102f40d0ddecd50a559105c66f905. This commit is newer than AI SDK v1.2.0. The driver tests require the pinned SDK and fail with v1.2.0.
+
+The current source requires Kujo 1.6.0 or later. Kennel resolves the AI SDK revision pinned in the package manifest. The commands below install the published v0.2.0 release.
 
 ```bash
 kujo run /path/to/kennel/kennel.kujo \
-  -- add github:kujolang/mistral@v0.1.1 \
+  -- add github:kujolang/mistral@v0.2.0 \
   --alias mistral
 kujo run /path/to/kennel/kennel.kujo -- install
 export MISTRAL_API_KEY=your-key
